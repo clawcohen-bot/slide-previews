@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style B — Neon Cyber</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@700,600&f[]=satoshi@400,500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0a0f1c;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.slide {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(3rem, 8vw, 7rem);
+  position: relative;
+  font-family: 'Satoshi', sans-serif;
+}
+
+/* Grid background */
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,204,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,204,0.05) 1px, transparent 1px);
+  background-size: clamp(30px, 5vw, 60px) clamp(30px, 5vw, 60px);
+  animation: grid-pulse 4s ease-in-out infinite;
+}
+
+@keyframes grid-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Glow orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(clamp(40px, 8vw, 100px));
+  pointer-events: none;
+}
+
+.orb-cyan {
+  width: clamp(200px, 30vw, 400px);
+  height: clamp(200px, 30vw, 400px);
+  background: rgba(0,255,204,0.15);
+  top: -5%;
+  right: 10%;
+  animation: orb-float 6s ease-in-out infinite alternate;
+}
+
+.orb-magenta {
+  width: clamp(150px, 20vw, 280px);
+  height: clamp(150px, 20vw, 280px);
+  background: rgba(255,0,170,0.12);
+  bottom: 10%;
+  right: 30%;
+  animation: orb-float 8s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes orb-float {
+  from { transform: translate(0, 0); }
+  to { transform: translate(30px, -20px); }
+}
+
+/* Content */
+.eyebrow {
+  font-family: 'Satoshi', sans-serif;
+  font-size: clamp(0.65rem, 1.1vw, 0.85rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #00ffcc;
+  margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  animation: slide-in 0.6s 0.2s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+
+.eyebrow::before {
+  content: '▶';
+  margin-right: 0.6em;
+  font-size: 0.7em;
+  animation: blink 1.2s 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+h1 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-weight: 700;
+  line-height: 0.95;
+  color: #ffffff;
+  position: relative;
+  z-index: 1;
+  max-width: 14ch;
+  opacity: 0;
+  animation: slide-in 0.8s 0.4s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+
+h1 .cyan { color: #00ffcc; }
+h1 .magenta { color: #ff00aa; }
+
+.tagline {
+  margin-top: clamp(2rem, 4vh, 3.5rem);
+  font-size: clamp(0.85rem, 1.4vw, 1.1rem);
+  color: rgba(255,255,255,0.5);
+  position: relative;
+  z-index: 1;
+  max-width: 45ch;
+  line-height: 1.7;
+  opacity: 0;
+  animation: slide-in 0.7s 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+
+.stats {
+  display: flex;
+  gap: clamp(2rem, 4vw, 4rem);
+  margin-top: clamp(2.5rem, 5vh, 4rem);
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  animation: slide-in 0.7s 0.95s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.stat-num {
+  font-family: 'Clash Display', sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: #00ffcc;
+  text-shadow: 0 0 20px rgba(0,255,204,0.6);
+}
+
+.stat-label {
+  font-size: clamp(0.6rem, 0.9vw, 0.75rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+
+/* Neon border accent */
+.neon-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00ffcc 30%, #ff00aa 70%, transparent);
+  animation: line-scan 3s ease-in-out infinite;
+}
+
+@keyframes line-scan {
+  0%, 100% { opacity: 0.4; transform: scaleX(0.8); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(calc(-1 * clamp(10px, 3vw, 30px))); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.style-label {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Satoshi', monospace;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.3);
+  background: rgba(0,0,0,0.5);
+  padding: 0.4em 1em;
+  border-radius: 2em;
+  letter-spacing: 0.1em;
+}
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="orb orb-cyan"></div>
+  <div class="orb orb-magenta"></div>
+
+  <div class="eyebrow">Memory Management · Systems Programming</div>
+  <h1>
+    Rust's<br>
+    <span class="cyan">Memory</span><br>
+    <span class="magenta">Model</span>
+  </h1>
+  <p class="tagline">
+    How Rust achieves C++ speed and Java safety — without a garbage collector.
+  </p>
+  <div class="stats">
+    <div class="stat-item">
+      <span class="stat-num">0×</span>
+      <span class="stat-label">Runtime overhead</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Memory safe</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">∅</span>
+      <span class="stat-label">GC pauses</span>
+    </div>
+  </div>
+  <div class="neon-line"></div>
+</div>
+<div class="style-label">Style B — Neon Cyber</div>
+</body>
+</html>
